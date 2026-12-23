@@ -313,16 +313,6 @@
   color: var(--ink-muted);
 }
 
-.footer-replay-btn {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--gold-bright);
-  font-size: var(--text-sm);
-  cursor: pointer;
-  transition: color 160ms var(--ease-out-quart);
-}
-
 .footer-copy {
   font-size: var(--text-xs);
   color: var(--ink-muted);
@@ -339,8 +329,7 @@
   .btn-submit:hover {
     background-color: var(--cinnabar-hover);
   }
-  .footer-nav a:hover,
-  .footer-replay-btn:hover {
+  .footer-nav a:hover {
     color: var(--ink-light);
   }
 }

@@ -70,6 +70,8 @@ export function createIntroSequence({ onDoorsOpen, onComplete, lockScroll, unloc
   const stage = document.getElementById('intro-stage');
   const skipBtn = document.getElementById('intro-skip-btn');
   const soundPrompt = document.getElementById('intro-sound-prompt');
+  const entryGate = document.getElementById('intro-entry-gate');
+  const enterBtn = document.getElementById('intro-enter-btn');
   const fireRing = createFireRing(
     document.getElementById('fire-ring-canvas'),
     document.querySelector('.emblem-assembly')
@@ -78,9 +80,31 @@ export function createIntroSequence({ onDoorsOpen, onComplete, lockScroll, unloc
   let tl = null;
   let floatTweens = [];
   let active = false;
+  let gateOpen = false;
+  let gateFadeTimer = null;
   let runToken = 0;
   let roarTriggered = false;
   let doorsOpenFired = false;
+
+  function hideEntryGate({ immediate = true } = {}) {
+    gateOpen = false;
+    if (gateFadeTimer) {
+      window.clearTimeout(gateFadeTimer);
+      gateFadeTimer = null;
+    }
+    if (!entryGate) return;
+    if (immediate) {
+      entryGate.classList.remove('is-fading');
+      entryGate.hidden = true;
+    } else {
+      entryGate.classList.add('is-fading');
+      gateFadeTimer = window.setTimeout(() => {
+        entryGate.hidden = true;
+        entryGate.classList.remove('is-fading');
+        gateFadeTimer = null;
+      }, 180);
+    }
+  }
 
   function stopFloating() {
     floatTweens.forEach((tw) => tw.kill());
@@ -185,6 +209,7 @@ export function createIntroSequence({ onDoorsOpen, onComplete, lockScroll, unloc
       tl = null;
     }
     active = false;
+    hideEntryGate({ immediate: true });
     hideSoundPrompt();
     document.body.classList.remove('intro-active', 'intro-locked');
     if (stage) stage.setAttribute('aria-hidden', 'true');
@@ -292,29 +317,7 @@ export function createIntroSequence({ onDoorsOpen, onComplete, lockScroll, unloc
       .to(boltSel, { opacity: 0, duration: 0.12, ease: 'power2.out' }, startTime + 0.22);
   }
 
-  function start({ fromUserGesture = false } = {}) {
-    if (!stage) {
-      finishIntro({ immediate: true });
-      return;
-    }
-
-    if (tl) {
-      tl.kill();
-      tl = null;
-    }
-
-    if (fromUserGesture) {
-      audioManager.unlock();
-    }
-
-    const token = ++runToken;
-    active = true;
-    document.body.classList.add('intro-active', 'intro-locked');
-    stage.setAttribute('aria-hidden', 'false');
-    if (lockScroll) lockScroll();
-
-    resetInitialState();
-
+  function runTimeline(token) {
     const audioReady = Promise.race([
       audioManager.preloadAll(),
       new Promise((resolve) => window.setTimeout(resolve, 1000)),
@@ -512,7 +515,60 @@ export function createIntroSequence({ onDoorsOpen, onComplete, lockScroll, unloc
     });
   }
 
+  function start({ fromUserGesture = false } = {}) {
+    if (!stage) {
+      finishIntro({ immediate: true });
+      return;
+    }
+
+    if (tl) {
+      tl.kill();
+      tl = null;
+    }
+
+    const token = ++runToken;
+    active = true;
+    document.body.classList.add('intro-active', 'intro-locked');
+    stage.setAttribute('aria-hidden', 'false');
+    if (lockScroll) lockScroll();
+
+    resetInitialState();
+
+    // Begin preloading emblem & audio buffers immediately so clicking Enter starts with zero delay
+    waitForEmblemReady(2500);
+    audioManager.preloadAll();
+
+    if (fromUserGesture || !entryGate) {
+      if (fromUserGesture) audioManager.unlockSync();
+      hideEntryGate({ immediate: true });
+      runTimeline(token);
+      return;
+    }
+
+    // First page load: show minimal 1-click entry gate so browser unlocks Web Audio cleanly
+    gateOpen = true;
+    entryGate.classList.remove('is-fading');
+    entryGate.hidden = false;
+  }
+
+  function enterWithSound() {
+    if (!active || !gateOpen) return;
+    // Unlock AudioContext synchronously inside the user gesture event handler
+    audioManager.unlockSync();
+    const token = runToken;
+    hideEntryGate({ immediate: false });
+    window.setTimeout(() => {
+      if (active && token === runToken) {
+        runTimeline(token);
+      }
+    }, 180);
+  }
+
   // Bind controls
+  if (enterBtn) {
+    enterBtn.addEventListener('click', enterWithSound);
+  }
+
   if (skipBtn) {
     skipBtn.addEventListener('click', () => finishIntro({ immediate: true }));
   }
@@ -530,6 +586,7 @@ export function createIntroSequence({ onDoorsOpen, onComplete, lockScroll, unloc
       'pointerdown',
       async (e) => {
         if (!active) return;
+        if (gateOpen) return;
         if (e.target.closest('#intro-skip-btn')) return;
         const wasUnlocked = await audioManager.unlock();
         if (wasUnlocked && soundPrompt && !soundPrompt.hidden) {
@@ -542,8 +599,15 @@ export function createIntroSequence({ onDoorsOpen, onComplete, lockScroll, unloc
   }
 
   window.addEventListener('keydown', (e) => {
-    if (active && e.key === 'Escape') {
+    if (!active) return;
+    if (e.key === 'Escape') {
       finishIntro({ immediate: true });
+      return;
+    }
+    if (gateOpen && (e.key === 'Enter' || e.key === ' ')) {
+      if (document.activeElement === skipBtn) return;
+      e.preventDefault();
+      enterWithSound();
     }
   });
 

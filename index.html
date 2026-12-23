@@ -246,6 +246,18 @@
         <p class="intro-caption">Võ Quán</p>
       </div>
 
+      <!-- Màn chạm mở khóa âm thanh lần đầu để trình duyệt phát đầy đủ sấm & hổ gầm -->
+      <div id="intro-entry-gate" class="intro-entry-gate" hidden>
+        <div class="entry-ring-pulse" aria-hidden="true">
+          <img src="/assets/tiger-emblem.jpg" alt="" width="96" height="96" draggable="false" />
+        </div>
+        <p class="entry-brand">Võ Quán</p>
+        <button id="intro-enter-btn" class="entry-enter-btn" type="button">
+          <span class="entry-enter-sheen" aria-hidden="true"></span>
+          <span class="entry-enter-label">Bước vào võ đường</span>
+        </button>
+      </div>
+
       <!-- Điều khiển màn mở đầu -->
       <div class="intro-controls">
         <button id="intro-sound-prompt" class="intro-sound-prompt" type="button" hidden>
@@ -281,14 +293,6 @@
         </nav>
 
         <div class="header-actions">
-          <button id="replay-intro-btn" class="icon-text-btn" type="button" title="Xem lại hiệu ứng ghép hổ và mở cửa">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-            </svg>
-            <span class="hide-compact">Xem lại mở màn</span>
-          </button>
-
           <button
             id="audio-toggle-btn"
             class="icon-btn"
@@ -346,9 +350,6 @@
         <a href="#contact" class="mobile-nav-link">Liên hệ</a>
       </nav>
       <div class="mobile-drawer-footer">
-        <button id="mobile-replay-btn" class="btn-secondary btn-full" type="button">
-          Xem lại mở màn
-        </button>
         <a href="#contact" class="btn-primary btn-full">Đăng ký buổi tập thử</a>
       </div>
     </aside>
@@ -622,7 +623,6 @@
           <a href="#home">Trang chủ</a>
           <a href="#training">Video tập luyện</a>
           <a href="#contact">Liên hệ</a>
-          <button type="button" id="footer-replay-btn" class="footer-replay-btn">Xem lại mở màn</button>
         </nav>
 
         <p class="footer-copy">© 2026 Võ Quán. Bản quyền được bảo lưu.</p>

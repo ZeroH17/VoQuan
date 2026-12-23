@@ -147,7 +147,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// 8. Audio mute/unmute toggle & Replay Intro buttons
+// 8. Audio mute/unmute toggle
 const audioBtn = document.getElementById('audio-toggle-btn');
 function syncAudioBtn(muted) {
   if (!audioBtn) return;
@@ -163,22 +163,6 @@ if (audioBtn) {
     audioManager.toggleMute();
   });
 }
-
-function handleReplayIntro() {
-  closeDrawer();
-  if (lenis) {
-    lenis.scrollTo(0, { immediate: true });
-  } else {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }
-  heroReveal.prepare();
-  intro.replay();
-}
-
-['replay-intro-btn', 'mobile-replay-btn', 'footer-replay-btn'].forEach((id) => {
-  const btn = document.getElementById(id);
-  if (btn) btn.addEventListener('click', handleReplayIntro);
-});
 
 // 9. Training Video Horizontal Carousel & Contact Form
 initVideoCarousel();

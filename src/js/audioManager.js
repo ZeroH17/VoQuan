@@ -50,7 +50,36 @@ class AudioManager {
     return this.ctx;
   }
 
+  /**
+   * Synchronous Web Audio unlock — MUST be called directly inside a user gesture handler
+   * (click / pointerdown / keydown) so Chrome, Edge, Firefox, and iOS Safari allow sound immediately.
+   */
+  unlockSync() {
+    const ctx = this.getContext();
+    if (!ctx) return false;
+    if (ctx.state === 'suspended') {
+      try {
+        ctx.resume();
+      } catch {
+        // Ignore if browser rejects outside gesture
+      }
+    }
+    try {
+      // 1-sample silent tick unlocks iOS Safari hardware audio pipeline reliably
+      const silentBuf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = silentBuf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {
+      // Non-fatal
+    }
+    this.decodePendingBuffers();
+    return ctx.state === 'running';
+  }
+
   async unlock() {
+    this.unlockSync();
     const ctx = this.getContext();
     if (ctx && ctx.state === 'suspended') {
       try {
