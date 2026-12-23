@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Võ Quán — Võ Đường Cổ Truyền &amp; Thực Chiến</title>
+    <meta
+      name="description"
+      content="Võ Quán là võ đường đào tạo quyền pháp cổ truyền, đối luyện thực chiến và rèn luyện kỷ luật thân tâm tại TP. Hồ Chí Minh."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/jpeg" href="/assets/tiger-emblem.jpg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#home">Bỏ qua tới nội dung chính</a>
+
+    <!-- Màn xuất hiện: ghép 3 mảnh biểu tượng hổ → tiếng gầm → đẩy mở cửa gỗ vào lớp học -->
+    <div id="intro-stage" class="intro-stage" aria-hidden="true">
+      <div class="door-viewport">
+        <div class="door-interior-glow"></div>
+
+        <!-- Cánh cửa gỗ bên trái -->
+        <div class="door-leaf door-leaf--left">
+          <div class="door-panel-art"></div>
+          <div class="door-rail-edge"></div>
+          <div class="door-studs" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="door-ring door-ring--left" aria-hidden="true"></div>
+          <!-- Nửa trái biểu tượng hổ khi hai cánh cửa tách đôi -->
+          <div class="emblem-door-split emblem-door-split--left" aria-hidden="true">
+            <img src="/assets/tiger-emblem.jpg" alt="" draggable="false" />
+          </div>
+        </div>
+
+        <!-- Cánh cửa gỗ bên phải -->
+        <div class="door-leaf door-leaf--right">
+          <div class="door-panel-art"></div>
+          <div class="door-rail-edge"></div>
+          <div class="door-studs" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="door-ring door-ring--right" aria-hidden="true"></div>
+          <!-- Nửa phải biểu tượng hổ khi hai cánh cửa tách đôi -->
+          <div class="emblem-door-split emblem-door-split--right" aria-hidden="true">
+            <img src="/assets/tiger-emblem.jpg" alt="" draggable="false" />
+          </div>
+        </div>
+
+        <!-- Khe sáng ấm dọc giữa hai cánh cửa -->
+        <div class="door-seam-glow"></div>
+      </div>
+
+      <!-- Lớp chớp sáng nền khi tia chớp đánh xuống -->
+      <div class="lightning-flash" aria-hidden="true"></div>
+
+      <!-- Tia sét xung quanh viền màn hình đen -->
+      <svg
+        class="ambient-lightning"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="ambient-bolt-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <g class="ambient-bolt ambient-bolt--tl">
+          <path class="bolt-glow-line" d="M 40 -20 L 128 96 L 86 154 L 198 258 L 154 318 L 246 392" fill="none" />
+          <path class="bolt-core" d="M 40 -20 L 128 96 L 86 154 L 198 258 L 154 318 L 246 392" fill="none" />
+          <path class="bolt-branch" d="M 128 96 L 210 124 L 248 168" fill="none" />
+          <path class="bolt-branch" d="M 86 154 L 38 228" fill="none" />
+        </g>
+
+        <g class="ambient-bolt ambient-bolt--tr">
+          <path class="bolt-glow-line" d="M 1400 -20 L 1312 108 L 1358 172 L 1244 268 L 1286 334 L 1188 408" fill="none" />
+          <path class="bolt-core" d="M 1400 -20 L 1312 108 L 1358 172 L 1244 268 L 1286 334 L 1188 408" fill="none" />
+          <path class="bolt-branch" d="M 1312 108 L 1226 142 L 1196 186" fill="none" />
+          <path class="bolt-branch" d="M 1358 172 L 1408 250" fill="none" />
+        </g>
+
+        <g class="ambient-bolt ambient-bolt--ml">
+          <path class="bolt-glow-line" d="M -20 388 L 78 418 L 122 376 L 196 446 L 254 414 L 318 468" fill="none" />
+          <path class="bolt-core" d="M -20 388 L 78 418 L 122 376 L 196 446 L 254 414 L 318 468" fill="none" />
+          <path class="bolt-branch" d="M 122 376 L 154 316" fill="none" />
+        </g>
+
+        <g class="ambient-bolt ambient-bolt--mr">
+          <path class="bolt-glow-line" d="M 1460 398 L 1356 426 L 1314 382 L 1238 456 L 1182 422 L 1122 474" fill="none" />
+          <path class="bolt-core" d="M 1460 398 L 1356 426 L 1314 382 L 1238 456 L 1182 422 L 1122 474" fill="none" />
+          <path class="bolt-branch" d="M 1314 382 L 1286 320" fill="none" />
+        </g>
+
+        <g class="ambient-bolt ambient-bolt--bl">
+          <path class="bolt-glow-line" d="M 96 920 L 148 806 L 106 742 L 214 652 L 178 584 L 268 530" fill="none" />
+          <path class="bolt-core" d="M 96 920 L 148 806 L 106 742 L 214 652 L 178 584 L 268 530" fill="none" />
+          <path class="bolt-branch" d="M 214 652 L 296 676" fill="none" />
+        </g>
+
+        <g class="ambient-bolt ambient-bolt--br">
+          <path class="bolt-glow-line" d="M 1344 920 L 1288 804 L 1334 736 L 1224 646 L 1262 580 L 1168 524" fill="none" />
+          <path class="bolt-core" d="M 1344 920 L 1288 804 L 1334 736 L 1224 646 L 1262 580 L 1168 524" fill="none" />
+          <path class="bolt-branch" d="M 1224 646 L 1140 672" fill="none" />
+        </g>
+      </svg>
+
+      <!-- Khung ghép 3 mảnh biểu tượng hổ lửa khớp theo hình mẫu -->
+      <div class="emblem-stage">
+        <div class="roar-ring roar-ring--outer"></div>
+        <div class="roar-ring roar-ring--inner"></div>
+        <div class="emblem-aura"></div>
+        <canvas id="fire-ring-canvas" class="fire-ring-canvas" aria-hidden="true"></canvas>
+
+        <svg
+          class="emblem-assembly"
+          viewBox="0 0 600 600"
+          role="img"
+          aria-label="Biểu tượng Võ Quán ghép từ ba mảnh"
+        >
+          <defs>
+            <!-- Hiệu ứng phát sáng vàng trắng cho tia chớp -->
+            <filter id="bolt-glow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="6" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <!-- Mảnh 1: Vầng trái vát chéo nhọn hướng vào giữa giống hình mẫu -->
+            <clipPath id="tiger-clip-1">
+              <polygon points="0,0 202,0 162,135 232,292 178,430 226,600 0,600" />
+            </clipPath>
+            <!-- Mảnh 2: Mảnh giữa dạng đồng hồ cát ôm trọn gương mặt hổ -->
+            <clipPath id="tiger-clip-2">
+              <polygon points="202,0 398,0 438,135 368,292 422,430 374,600 226,600 178,430 232,292 162,135" />
+            </clipPath>
+            <!-- Mảnh 3: Vầng phải đối xứng ôm má và lửa bên phải -->
+            <clipPath id="tiger-clip-3">
+              <polygon points="398,0 600,0 600,600 374,600 422,430 368,292 438,135" />
+            </clipPath>
+          </defs>
+
+          <g class="tiger-piece tiger-piece--left">
+            <image
+              href="/assets/tiger-emblem.jpg"
+              x="0"
+              y="0"
+              width="600"
+              height="600"
+              preserveAspectRatio="xMidYMid slice"
+              clip-path="url(#tiger-clip-1)"
+            />
+            <polyline
+              class="piece-seam-edge"
+              points="202,60 162,135 232,292 178,430 218,540"
+              fill="none"
+            />
+          </g>
+
+          <g class="tiger-piece tiger-piece--center">
+            <image
+              href="/assets/tiger-emblem.jpg"
+              x="0"
+              y="0"
+              width="600"
+              height="600"
+              preserveAspectRatio="xMidYMid slice"
+              clip-path="url(#tiger-clip-2)"
+            />
+            <polygon
+              class="piece-seam-edge"
+              points="202,60 398,60 438,135 368,292 422,430 374,540 226,540 178,430 232,292 162,135"
+              fill="none"
+            />
+          </g>
+
+          <g class="tiger-piece tiger-piece--right">
+            <image
+              href="/assets/tiger-emblem.jpg"
+              x="0"
+              y="0"
+              width="600"
+              height="600"
+              preserveAspectRatio="xMidYMid slice"
+              clip-path="url(#tiger-clip-3)"
+            />
+            <polyline
+              class="piece-seam-edge"
+              points="398,60 438,135 368,292 422,430 382,540"
+              fill="none"
+            />
+          </g>
+
+          <!-- Tia điện nối giữa 3 mảnh trước khi lao vào ghép chặt -->
+          <path
+            class="electric-arc electric-arc--left"
+            d="M 96 270 L 128 258 L 146 280 L 178 264 L 204 276"
+            fill="none"
+          />
+          <path
+            class="electric-arc electric-arc--right"
+            d="M 396 276 L 422 262 L 454 282 L 472 258 L 504 270"
+            fill="none"
+          />
+
+          <!-- Tia chớp đánh chéo từ ngoài trái vào vị trí Mảnh 1 -->
+          <g class="bolt-strike bolt-strike--left" aria-hidden="true">
+            <path class="bolt-glow-line" d="M -360 -210 L -252 -118 L -286 -42 L -162 46 L -186 128 L -54 202 L -74 248 L 35 295" fill="none" />
+            <path class="bolt-core" d="M -360 -210 L -252 -118 L -286 -42 L -162 46 L -186 128 L -54 202 L -74 248 L 35 295" fill="none" />
+            <path class="bolt-branch" d="M -162 46 L -96 18 L -64 -26" fill="none" />
+            <path class="bolt-branch" d="M -186 128 L -246 188 L -228 242" fill="none" />
+            <circle class="bolt-impact-spark" cx="35" cy="295" r="26" />
+          </g>
+
+          <!-- Tia chớp đánh chéo từ ngoài phải vào vị trí Mảnh 3 -->
+          <g class="bolt-strike bolt-strike--right" aria-hidden="true">
+            <path class="bolt-glow-line" d="M 960 -210 L 852 -118 L 886 -42 L 762 46 L 786 128 L 654 202 L 674 248 L 565 295" fill="none" />
+            <path class="bolt-core" d="M 960 -210 L 852 -118 L 886 -42 L 762 46 L 786 128 L 654 202 L 674 248 L 565 295" fill="none" />
+            <path class="bolt-branch" d="M 762 46 L 696 18 L 664 -26" fill="none" />
+            <path class="bolt-branch" d="M 786 128 L 846 188 L 828 242" fill="none" />
+            <circle class="bolt-impact-spark" cx="565" cy="295" r="26" />
+          </g>
+
+          <!-- Tia chớp lớn đánh thẳng từ đỉnh vào tâm Mảnh 2 -->
+          <g class="bolt-strike bolt-strike--center" aria-hidden="true">
+            <path class="bolt-glow-line" d="M 284 -460 L 322 -315 L 274 -180 L 338 -42 L 276 82 L 326 182 L 300 290" fill="none" />
+            <path class="bolt-core" d="M 284 -460 L 322 -315 L 274 -180 L 338 -42 L 276 82 L 326 182 L 300 290" fill="none" />
+            <path class="bolt-branch" d="M 338 -42 L 396 26 L 374 88" fill="none" />
+            <path class="bolt-branch" d="M 276 82 L 216 146 L 236 208" fill="none" />
+            <path class="bolt-branch" d="M 326 182 L 372 228" fill="none" />
+            <circle class="bolt-impact-spark" cx="300" cy="290" r="38" />
+          </g>
+        </svg>
+
+        <p class="intro-caption">Võ Quán</p>
+      </div>
+
+      <!-- Điều khiển màn mở đầu -->
+      <div class="intro-controls">
+        <button id="intro-sound-prompt" class="intro-sound-prompt" type="button" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>Nhấn để bật tiếng sấm &amp; hổ gầm</span>
+        </button>
+
+        <button id="intro-skip-btn" class="intro-skip-btn" type="button">
+          Bỏ qua
+        </button>
+      </div>
+    </div>
+
+    <!-- Header chính cố định -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand-link" aria-label="Võ Quán - Trang chủ">
+          <span class="brand-seal">
+            <img src="/assets/tiger-emblem.jpg" alt="Biểu tượng Võ Quán" width="40" height="40" />
+          </span>
+          <span class="brand-name">Võ Quán</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="#home" class="nav-link is-active" data-nav="home">Trang chủ</a>
+          <a href="#intro-copy" class="nav-link" data-nav="intro-copy">Giới thiệu</a>
+          <a href="#training" class="nav-link" data-nav="training">Video tập luyện</a>
+          <a href="#contact" class="nav-link" data-nav="contact">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="replay-intro-btn" class="icon-text-btn" type="button" title="Xem lại hiệu ứng ghép hổ và mở cửa">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span class="hide-compact">Xem lại mở màn</span>
+          </button>
+
+          <button
+            id="audio-toggle-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Bật hoặc tắt âm thanh"
+            aria-pressed="false"
+            title="Âm thanh"
+          >
+            <svg class="audio-icon audio-icon--on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="audio-icon audio-icon--off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <a href="#contact" class="header-cta">Tập thử</a>
+
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" hidden></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Menu di động" aria-hidden="true">
+      <div class="mobile-drawer-head">
+        <span class="brand-name">Võ Quán</span>
+        <button id="mobile-drawer-close" class="icon-btn" type="button" aria-label="Đóng menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="#home" class="mobile-nav-link">Trang chủ</a>
+        <a href="#intro-copy" class="mobile-nav-link">Giới thiệu</a>
+        <a href="#training" class="mobile-nav-link">Video tập luyện</a>
+        <a href="#contact" class="mobile-nav-link">Liên hệ</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button id="mobile-replay-btn" class="btn-secondary btn-full" type="button">
+          Xem lại mở màn
+        </button>
+        <a href="#contact" class="btn-primary btn-full">Đăng ký buổi tập thử</a>
+      </div>
+    </aside>
+
+    <!-- Mốc quan sát đầu trang cho IntersectionObserver (không dùng scroll listener) -->
+    <div id="top-sentinel" class="top-sentinel" aria-hidden="true"></div>
+
+    <main id="main-content">
+      <!-- TRANG 1: HOME & GIỚI THIỆU — Bóng xuất hiện trước, sau đó hiện rõ 2 võ sinh bên phải, vùng đen & Black Gradient Overlay bên trái -->
+      <section id="home" class="hero-section" aria-label="Trang chủ và giới thiệu võ đường">
+        <div class="hero-visual" aria-hidden="true">
+          <img
+            src="/assets/hero-fighters-shadow.jpg"
+            alt=""
+            class="hero-img hero-img-shadow"
+            decoding="async"
+          />
+          <img
+            src="/assets/hero-fighters.jpg"
+            alt="Hai võ sinh tạo tư thế võ đối diện nhau trong võ đường Võ Quán"
+            class="hero-img hero-img-fighters"
+            decoding="async"
+          />
+        </div>
+
+        <!-- Vùng đen bên trái mờ dần ở khúc giữa (Black Gradient Overlay) để làm rõ phần hình ảnh 2 người bên phải -->
+        <div class="hero-gradient-overlay" aria-hidden="true"></div>
+
+        <div class="hero-inner" id="intro-copy">
+          <div class="hero-content">
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p class="hero-kicker">Võ đường cổ truyền &amp; thực chiến</p>
+            <h1 class="hero-title">Khí chất trong từng thế đánh</h1>
+            <p class="hero-lead">
+              Mỗi buổi tập tại đây giúp học viên rèn luyện phản xạ thực chiến, sự tập trung bình tĩnh và kỷ luật bền bỉ qua từng bài quyền, từng nhịp đối luyện.
+            </p>
+
+            <ul class="hero-pillars" aria-label="Giá trị cốt lõi">
+              <li>
+                <strong>Cương nhu song hành</strong>
+                <span>Kết hợp lực bộc phát dứt khoát với kỹ thuật mượn lực linh hoạt.</span>
+              </li>
+              <li>
+                <strong>Thực chiến có kiểm soát</strong>
+                <span>Đối luyện trực tiếp từ căn bản đến nâng cao cùng huấn luyện viên kèm sát.</span>
+              </li>
+              <li>
+                <strong>Rèn thân luyện khí</strong>
+                <span>Tăng sức bền tim mạch, độ linh hoạt khớp và giữ tâm thế vững vàng ngoài cuộc sống.</span>
+              </li>
+            </ul>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn-primary">Đăng ký học thử miễn phí</a>
+              <a href="#training" class="btn-secondary">Xem video tập luyện</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANG 2: VIDEO TẬP LUYỆN — Menu ngang lướt, 1 video giữa rõ nét và 2 video kế bên -->
+      <section id="training" class="training-section" aria-labelledby="training-heading">
+        <div class="container training-head">
+          <div>
+            <h2 id="training-heading" class="section-title">Video tập luyện thực tế</h2>
+          </div>
+          <div class="training-counter" aria-live="polite">
+            <span id="carousel-current-num" class="counter-current">01</span>
+            <span class="counter-divider">/</span>
+            <span id="carousel-total-num" class="counter-total">04</span>
+          </div>
+        </div>
+
+        <div
+          class="carousel-stage"
+          id="video-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Danh sách video tập luyện võ thuật"
+          tabindex="0"
+        >
+          <div class="carousel-track" id="carousel-track"></div>
+
+          <button
+            type="button"
+            class="carousel-arrow carousel-arrow--prev"
+            id="carousel-prev"
+            aria-label="Xem video trước"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="carousel-arrow carousel-arrow--next"
+            id="carousel-next"
+            aria-label="Xem video tiếp theo"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="container carousel-meta-panel">
+          <div class="carousel-active-details" id="carousel-active-details">
+            <div class="carousel-active-badges">
+              <span id="active-video-category" class="meta-label">Quyền pháp</span>
+              <span id="active-video-level" class="meta-value">Nhập môn</span>
+              <span id="active-video-duration" class="meta-value">04:18</span>
+            </div>
+            <p id="active-video-summary" class="active-video-summary"></p>
+          </div>
+
+          <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Chọn bài tập"></div>
+        </div>
+      </section>
+
+      <!-- TRANG 3: LIÊN HỆ — Nền đá sáng tương phản để giữ cân bằng thị giác -->
+      <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <h2 id="contact-heading" class="section-title section-title--dark">Liên hệ &amp; lịch tập</h2>
+            <p class="contact-lead">
+              Đến trực tiếp võ đường vào bất kỳ khung giờ nào bên dưới để quan sát lớp hoặc trải nghiệm một buổi tập thử không mất phí.
+            </p>
+
+            <dl class="contact-details">
+              <div>
+                <dt>Địa chỉ võ đường</dt>
+                <dd>Chưa biết</dd>
+              </div>
+              <div>
+                <dt>Điện thoại tư vấn</dt>
+                <dd><a href="tel:0908668329">0908 668 329</a></dd>
+              </div>
+              <div>
+                <dt>Thư điện tử</dt>
+                <dd><a href="mailto:lienhe@gmail.com">lienhe@gmail.com</a></dd>
+              </div>
+            </dl>
+
+            <div class="schedule-wrap">
+              <h3 class="schedule-heading">Lịch sinh hoạt trong tuần</h3>
+              <table class="schedule-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Thứ 2, 4, 6</th>
+                    <td>18:00 – 19:30</td>
+                    <td>Căn bản &amp; Tự vệ</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Thứ 3, 5, 7</th>
+                    <td>18:30 – 20:00</td>
+                    <td>Đối luyện &amp; Thể lực</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Chủ Nhật</th>
+                    <td>07:30 – 09:30</td>
+                    <td>Hơi thở &amp; Nội công</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap">
+            <form id="contact-form" class="contact-form" novalidate>
+              <h3 class="form-title">Đăng ký buổi tập thử</h3>
+              <p class="form-subtitle">Điền thông tin ngắn bên dưới, huấn luyện viên sẽ gọi xác nhận lịch phù hợp trong ngày.</p>
+
+              <div class="form-field">
+                <label for="full-name">Họ và tên</label>
+                <input
+                  id="full-name"
+                  name="fullName"
+                  type="text"
+                  placeholder="Ví dụ: Nguyễn Minh Quân"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="error-full-name" role="alert"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="phone">Số điện thoại</label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    inputmode="tel"
+                    placeholder="09xx xxx xxx"
+                    autocomplete="tel"
+                    required
+                  />
+                  <span class="field-error" id="error-phone" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="program">Lớp quan tâm</label>
+                  <select id="program" name="program" required>
+                    <option value="">Chọn lớp học</option>
+                    <option value="Căn bản & Tự vệ">Căn bản &amp; Tự vệ</option>
+                    <option value="Hổ Quyền nâng cao">Hổ Quyền nâng cao</option>
+                    <option value="Đối luyện & Thể lực">Đối luyện &amp; Thể lực</option>
+                    <option value="Hơi thở & Nội công">Hơi thở &amp; Nội công</option>
+                  </select>
+                  <span class="field-error" id="error-program" role="alert"></span>
+                </div>
+              </div>
+
+              <fieldset class="form-field">
+                <legend>Khung giờ mong muốn</legend>
+                <div class="slot-options">
+                  <label class="slot-option">
+                    <input type="radio" name="schedule" value="Tối Thứ 2, 4, 6 (18:00)" checked />
+                    <span>T2, 4, 6 · 18:00</span>
+                  </label>
+                  <label class="slot-option">
+                    <input type="radio" name="schedule" value="Tối Thứ 2, 4, 6 (19:45)" />
+                    <span>T2, 4, 6 · 19:45</span>
+                  </label>
+                  <label class="slot-option">
+                    <input type="radio" name="schedule" value="Tối Thứ 3, 5, 7 (18:30)" />
+                    <span>T3, 5, 7 · 18:30</span>
+                  </label>
+                  <label class="slot-option">
+                    <input type="radio" name="schedule" value="Sáng Chủ Nhật (07:30)" />
+                    <span>Chủ Nhật · 07:30</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="note">Ghi chú thêm (không bắt buộc)</label>
+                <textarea
+                  id="note"
+                  name="note"
+                  rows="3"
+                  placeholder="Bạn đã từng học môn võ nào chưa, hoặc có chấn thương cần lưu ý?"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-submit">Gửi đăng ký tập thử</button>
+
+              <div id="form-success" class="form-success" role="status" aria-live="polite" hidden>
+                <strong>Đã ghi nhận đăng ký của bạn.</strong>
+                <p id="form-success-text"></p>
+                <button type="button" id="form-reset-btn" class="form-reset-btn">Gửi đăng ký khác</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="/assets/tiger-emblem.jpg" alt="Võ Quán" width="36" height="36" />
+          <div>
+            <p class="footer-title">Võ Quán</p>
+            <p class="footer-sub">Võ đường cổ truyền &amp; thực chiến</p>
+          </div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Điều hướng cuối trang">
+          <a href="#home">Trang chủ</a>
+          <a href="#training">Video tập luyện</a>
+          <a href="#contact">Liên hệ</a>
+          <button type="button" id="footer-replay-btn" class="footer-replay-btn">Xem lại mở màn</button>
+        </nav>
+
+        <p class="footer-copy">© 2026 Võ Quán. Bản quyền được bảo lưu.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
